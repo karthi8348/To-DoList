@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f7f6">
+    <meta name="description" content="A simple, friendly to-do list that saves your tasks in your browser.">
+    <title>Little List — To-do list</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <a class="brand" href="#" aria-label="Little List home">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <span>little list</span>
+        </a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+          <span class="theme-label">Dark mode</span>
+        </button>
+      </header>
+
+      <section class="todo-card" aria-labelledby="page-title">
+        <div class="card-heading">
+          <p class="eyebrow">A little progress adds up</p>
+          <h1 id="page-title">Your to-do list</h1>
+          <p class="intro">Make room for what matters today.</p>
+        </div>
+
+        <form class="add-form" id="add-form" novalidate>
+          <label class="sr-only" for="task-input">Add a task</label>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="What needs doing?"
+            aria-describedby="form-message"
+          >
+          <button class="add-button" type="submit">
+            <span aria-hidden="true">+</span>
+            <span>Add task</span>
+          </button>
+        </form>
+        <p class="form-message" id="form-message" aria-live="polite"></p>
+
+        <div class="list-toolbar">
+          <p class="task-count" id="task-count" aria-live="polite" aria-atomic="true">0 items left</p>
+          <div class="filters" id="filters" role="group" aria-label="Filter tasks">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+        <div class="empty-state" id="empty-state">
+          <span class="empty-icon" aria-hidden="true">✦</span>
+          <p class="empty-title">No tasks yet. Add your first one!</p>
+          <p class="empty-hint">A small step is still a step.</p>
+        </div>
+
+        <footer class="list-footer">
+          <span class="footer-note">One thing at a time.</span>
+          <button class="clear-button" id="clear-completed" type="button">Clear completed</button>
+        </footer>
+        <p class="storage-message" id="storage-message" aria-live="polite"></p>
+      </section>
+
+      <p class="page-note">Your list stays on this device, just for you.</p>
+    </main>
+  </body>
+</html>
